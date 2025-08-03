@@ -14,7 +14,7 @@ A visually stunning, interactive Streamlit app for predicting fire types and exp
 ## 🧭 App Structure & Pages
 
 ### 🔥 Prediction Page
-- Enter six MODIS features (Brightness, Brightness T31, FRP, Scan, Track, Confidence).
+- Enter five MODIS features (Brightness, Brightness T31, FRP, Scan, Track).
 - Click **Predict Fire Type** to get an instant prediction.
 - Animated feedback: fire burst, pulsing button, and a dynamic, multi-animated legend.
 - **Fire Type Legend** explains each fire category with icons, color codes, and animation.
@@ -67,7 +67,6 @@ A visually stunning, interactive Streamlit app for predicting fire types and exp
 - FRP: 18.0
 - Scan: 1.1
 - Track: 1.0
-- Confidence: high
 
 **Output:**
 - Predicted Fire Type: Vegetation Fire
@@ -91,48 +90,49 @@ A: See Credits below!
 
 ## 🖥️ Setup Instructions
 
-1. **Clone this repo** and navigate to the `Fire_Classification` directory.
+1. **Clone this repo** and navigate to the project directory.
 2. **Install dependencies** (see requirements.txt):
    ```bash
    pip install -r requirements.txt
    ```
 3. **Download model files** (required):
-   - [`best_fire_detection_model.pkl`](https://drive.google.com/file/d/1eKzjHkWz5n1lI5lKq8nQw5l7XNiK9EJQ/view?usp=sharing)
-   - [`scaler.pkl`](https://drive.google.com/file/d/1eKzjHkWz5n1lI5lKq8nQw5l7XNiK9EJQ/view?usp=sharing)
-   Place both files in the `Fire_Classification` directory.
+   - The app will automatically download model files from Google Drive on first run
+   - Alternatively, manually download and place in the project directory:
+     - `best_fire_detection_model.pkl`
+     - `scaler.pkl`
 4. **Run the app:**
    ```bash
    streamlit run app.py
    ```
 
 ## 📊 Data Files
-- `modis_2021_India.csv`, `modis_2022_India.csv`, `modis_2023_India.csv` (in project directory)
+- `modis_2021_India.csv`, `modis_2022_India.csv`, `modis_2023_India.csv` (automatically downloaded)
 
 ## 📝 Notes
-- Designed for Apple Silicon (arm64) and MacOS. All dependencies set for ML/visualization compatibility.
+- Designed for cross-platform compatibility. All dependencies set for ML/visualization compatibility.
 - For best experience, use latest Chrome/Edge/Firefox.
 - If you see a model version warning, ensure you are using the provided `.pkl` files.
 
 ## 🗂️ Project Structure
 
 ```
-Fire_Classification/
+Deforestation_Detection-Fire-Classification-/
 ├── app.py                  # Main Streamlit app (UI, prediction, visualization, animation)
-├── requirements.txt        # All dependencies for Apple Silicon/arm64
+├── requirements.txt        # All dependencies
 ├── README.md               # This documentation
-├── best_fire_detection_model.pkl  # Trained ML model (download separately)
-├── scaler.pkl              # Scaler for input features (download separately)
-├── modis_2021_India.csv    # Fire data for 2021
-├── modis_2022_India.csv    # Fire data for 2022
-├── modis_2023_India.csv    # Fire data for 2023
+├── best_fire_detection_model.pkl  # Trained ML model (auto-downloaded)
+├── scaler.pkl              # Scaler for input features (auto-downloaded)
+├── modis_2021_India.csv    # Fire data for 2021 (auto-downloaded)
+├── modis_2022_India.csv    # Fire data for 2022 (auto-downloaded)
+├── modis_2023_India.csv    # Fire data for 2023 (auto-downloaded)
 ```
 
 - **app.py**: The heart of the project. Handles UI, user input, prediction logic, data loading, all advanced animation, and data visualization.
-- **requirements.txt**: Ensures you have all compatible libraries (especially for Mac M1/M2).
+- **requirements.txt**: Ensures you have all compatible libraries.
 - **README.md**: Complete guide and documentation.
-- **best_fire_detection_model.pkl**: Pre-trained ML model for fire type classification (download link above).
-- **scaler.pkl**: Feature scaler used to preprocess input for the model (download link above).
-- **modis_*.csv**: Yearly MODIS fire data for interactive visualizations.
+- **best_fire_detection_model.pkl**: Pre-trained ML model for fire type classification (auto-downloaded).
+- **scaler.pkl**: Feature scaler used to preprocess input for the model (auto-downloaded).
+- **modis_*.csv**: Yearly MODIS fire data for interactive visualizations (auto-downloaded).
 
 ## 🤖 Model Overview & Usage
 
@@ -164,7 +164,7 @@ This app uses a **scikit-learn machine learning model** trained to predict fire 
     - Fire Radiative Power (FRP)
     - Scan
     - Track
-    - Confidence (categorical: low, nominal, high)
+    - Confidence (automatically set to "nominal")
 2. **Scaling:**
     - Input features are scaled using the provided `scaler.pkl` to match the model's training distribution.
 3. **Prediction:**
@@ -231,8 +231,9 @@ Data Visualization <--- CSV Data Load <--- Data Filtering <--- Sidebar Controls
 ```
 
 ## ✨ Credits
-- UI/UX, animation, and ML engineering: [Your Name]
-- Data: NASA MODIS
+- **Project**: An AICTE (Shell) Internship
+- **UI/UX, animation, and ML engineering**: Enhanced with modern design and advanced features
+- **Data**: NASA MODIS
 
 ---
 
